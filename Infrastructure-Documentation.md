@@ -18,7 +18,7 @@ Software Stack VM 2:
 
 Web Address
 ```
-Not accessible from public
+Not accessible by the public
 ```
 
 1.	PostgreSQL - PostgreSQL database installation. A database is required to run Confluence. The application server connects to the PostgreSQL database which runs on port 5432.
