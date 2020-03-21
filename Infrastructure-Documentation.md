@@ -1,6 +1,5 @@
-_The following describes the architecture used for the deployment of Confluence. _____
+_The following describes the architecture used for the deployment of Confluence_
 
-_rr_
 
 Team Aerial was provisioned two virtual machines, one for the installation of Confluence and the other for its external PostgreSQL database. 
 
