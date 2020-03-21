@@ -1,1 +1,1 @@
-### Coming Soon
+_The following describes how to install and configure PostgreSQL 10 for small or medium sized Confluence sites on a Linux server virtual machine. Atlassian supports running Confluence in a [virtualized environment](https://confluence.atlassian.com/doc/running-confluence-in-a-virtualized-environment-200709958.html)but does not offer support for problems which are related to the environment itself._
