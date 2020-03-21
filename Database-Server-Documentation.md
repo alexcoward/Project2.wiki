@@ -7,7 +7,7 @@ OS: Ubuntu 16.04
 
 To run Confluence in production you'll need an external database. Atlassian’s recommended database engine for Confluence is PostgreSQL. PostgreSQL is a powerful open source object-relational database system.
 
-## [Server Hardware Requirements](https://confluence.atlassian.com/doc/server-hardware-requirements-guide-30736403.html)
+     [Server Hardware Requirements](https://confluence.atlassian.com/doc/server-hardware-requirements-guide-30736403.html)
 
 **Minimum hardware requirements**
 
