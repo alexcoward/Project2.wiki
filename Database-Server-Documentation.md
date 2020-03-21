@@ -21,13 +21,13 @@ _Hard disk requirements_
 
 1.	Update system. It is recommended to update your current system packages if it is a new server instance.
 
-o	sudo apt update
-o	sudo apt -y install vim bash-completion wget
-o	sudo apt -y upgrade
+-	sudo apt update
+-	sudo apt -y install vim bash-completion wget
+-	sudo apt -y upgrade
 
 A reboot is necessary after an upgrade.
 
-o	sudo reboot
+-	sudo reboot
 
 2.	Add PostgreSQL 10 repository. Import GPG key, update package lists, and add PostgreSQL 10 repository into Ubuntu machine.
 
