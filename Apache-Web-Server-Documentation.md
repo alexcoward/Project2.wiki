@@ -26,3 +26,8 @@ The security configuration can be found at
 
 This server **ONLY** supports TLS1.2 using strong cipher suites
 
+Certificates are located in the following folder
+```
+/etc/apache2/ssl/
+```
+
