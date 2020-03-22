@@ -24,5 +24,5 @@ The security configuration can be found at
 
 **TLS** 
 
-This server **ONLY ** supports TLS1.2 using strong cipher suites
+This server **ONLY** supports TLS1.2 using strong cipher suites
 
