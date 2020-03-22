@@ -64,7 +64,9 @@ su confluence
 **Other Info**
 
 Proxy  
+  
 Inbound HTTPS traffic to Confluence is proxied from Apache2 to Tomcat via mod_proxy  
 
 HTTPS  
+  
 HTTPS is terminated at Apache2  
