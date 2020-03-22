@@ -4,6 +4,7 @@ mod_proxy
 mod_proxy_http
 proxy_wstunnel 
 mod_rewrite
+mod_ssl
 ```
 
 **Server Config**
