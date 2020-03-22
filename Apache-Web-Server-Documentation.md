@@ -1,1 +1,29 @@
-### Coming Soon
+***Modules Loaded***
+```
+mod_proxy
+mod_proxy_http
+proxy_wstunnel 
+mod_rewrite
+
+```
+
+***Server Config***
+
+The base website configuration can be found at 
+```
+/etc/apache2/sites-enabled/000-default.conf
+```
+
+***Security Config***
+
+As this server is publicly accessible, we have hardened Apache against common vulnerabilities
+
+The security configuration can be found at 
+```
+/etc/apache2/conf-enabled/security.conf
+```
+
+TLS  
+
+This server ONLY accepts TLS1.2 using strong cipher suites
+
