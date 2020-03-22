@@ -104,7 +104,7 @@ JDBC is the recommended method for connecting to your database. The Confluence s
 
 Depending on the setup type, you'll be prompted for the following information.
 
-![Database Details](https://github.com/alexcoward/Project2/blob/master/DatabaseConfig.png)
+![Database Details](https://github.com/alexcoward/Project2/blob/master/Documentation/DatabaseConfig.png)
 
 10.	  Test your database connection. In the database setup screen, hit the Test connection button to check:
 
