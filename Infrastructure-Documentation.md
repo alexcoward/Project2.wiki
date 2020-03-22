@@ -26,4 +26,4 @@ Not accessible by the public
 
 
 
-![Infrastructure Diagram](https://github.com/alexcoward/Project2/blob/master/InfrastructureDiagram2.png)
+![Infrastructure Diagram](https://github.com/alexcoward/Project2/blob/master/Documentation/InfrastructureDiagram2.png)
