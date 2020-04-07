@@ -5,7 +5,7 @@ _If you are using Confluence in a production environment, it is important to tak
 
 2.	Then change to the postgres user from the [database](https://github.com/alexcoward/Project2/wiki/Database-Server-Documentation) creation:
 
--	su - postgres
+-	 su - postgres
 
 3.	Create a password file named .pgpass in the /home directory to specify the database password. This password file is automatically referenced by the [pg_dump](https://www.postgresql.org/docs/9.3/app-pgdump.html) utility. Insert the following text into the .pgpass file. Replace dbname with the name of the database you want to back up, dbusername with a user who has access to the database (postgres), and password with the database user's password: 
 
