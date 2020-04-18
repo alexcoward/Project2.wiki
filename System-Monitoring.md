@@ -141,7 +141,7 @@ Remove the leftover files from your home directory.
 
 -	rm -rf node_exporter-0.15.1.linux-amd64.tar.gz node_exporter-0.15.1.linux-amd64
 
-6.      Run Node Exporter. Create the Systemd service file for Node Exporter.
+6.	Run Node Exporter. Create the Systemd service file for Node Exporter.
 
 -	sudo vim /etc/systemd/system/node_exporter.service
 
@@ -171,11 +171,11 @@ Verify that Node Exporter’s running correctly with the status command.
 
 -	sudo systemctl status node_exporter
 
-If the service’s status isn’t active, follow the on-screen messages. Enable Node Exporter to start on boot.
+If the service’s status isn’t active, follow the on-screen messages. Finally, enable Node Exporter to start on boot.
 
 -	sudo systemctl enable node_exporter
 
-7.      Configure Prometheus to Scrape Node Exporter
+7.	Configure Prometheus to Scrape Node Exporter
 
 Open the configuration file.
 
@@ -205,7 +205,3 @@ Verify that everything is running correctly with the status command.
 -	sudo systemctl status prometheus   
 
 If the service’s status isn’t set to active, follow the on screen instructions.
-
-9.      Secure Prometheus
-
--	rm -rf prometheus-2.0.0.linux-amd64.tar.gz prometheus-2.0.0.linux-amd64
