@@ -77,7 +77,8 @@ Set the user and group ownership on the configuration file to the prometheus use
 
 Startup Prometheus as the prometheus user, providing the path to both the configuration file and the data directory.
 
--	sudo -u prometheus /usr/local/bin/prometheus --config.file /etc/prometheus/prometheus.yml --storage.tsdb.path /var/lib/prometheus/ --web.console.templates=/etc/prometheus/consoles \
+-	sudo -u prometheus /usr/local/bin/prometheus --config.file /etc/prometheus/prometheus.yml 
+        --storage.tsdb.path /var/lib/prometheus/ --web.console.templates=/etc/prometheus/consoles
     	--web.console.libraries=/etc/prometheus/console_libraries
 
 Halt Prometheus (CTRL+C) and then open a new systemd service file. The file tells systemd to run Prometheus as the prometheus user, with the configuration file located in the /etc/prometheus/prometheus.yml directory and to store its data in the /var/lib/prometheus directory.
