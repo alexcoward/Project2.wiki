@@ -72,3 +72,48 @@ Create a configuration file named prometheus.yml. Be careful of YAML formatting.
 Set the user and group ownership on the configuration file to the prometheus user. 
 
 -	sudo chown prometheus:prometheus /etc/prometheus/prometheus.yml
+
+4.	Run Prometheus
+
+Startup Prometheus as the prometheus user, providing the path to both the configuration file and the data directory.
+
+-	sudo -u prometheus /usr/local/bin/prometheus --config.file /etc/prometheus/prometheus.yml --storage.tsdb.path /var/lib/prometheus/ --web.console.templates=/etc/prometheus/consoles \
+    	--web.console.libraries=/etc/prometheus/console_libraries
+
+Halt Prometheus (CTRL+C) and then open a new systemd service file. The file tells systemd to run Prometheus as the prometheus user, with the configuration file located in the /etc/prometheus/prometheus.yml directory and to store its data in the /var/lib/prometheus directory.
+
+-	sudo vim /etc/systemd/system/prometheus.service
+
+        [Unit]
+        Description=Prometheus
+        Wants=network-online.target
+        After=network-online.target
+
+        [Service]
+        User=prometheus
+        Group=prometheus
+        Type=simple
+        ExecStart=/usr/local/bin/prometheus \
+            --config.file /etc/prometheus/prometheus.yml \
+            --storage.tsdb.path /var/lib/prometheus/ \
+            --web.console.templates=/etc/prometheus/consoles \
+            --web.console.libraries=/etc/prometheus/console_libraries
+
+        [Install]
+        WantedBy=multi-user.target
+
+Save the file and close your text editor. To use the newly created service, reload systemd.
+
+-	sudo systemctl daemon-reload
+
+Start Prometheus using the following command:
+
+-	sudo systemctl start prometheus
+
+Check the service’s status.
+
+-	sudo systemctl status prometheus
+
+If the service’s status isn’t active, follow the on-screen instructions. When you’re ready to move on, press Q to quit the status command. Finally, enable the service to start on boot.
+
+-	sudo systemctl enable prometheus
