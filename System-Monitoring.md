@@ -1,4 +1,4 @@
-_Monitoring the health of your Atlassian applications can help uncover issues such as how an app update or plugin can impact a machine’s performance or how memory and bandwidth limitations are exacerbated during peak production periods. Prometheus is an open-source monitoring platform that collects metrics from monitored targets. Prometheus can provide a dimensional data model where metrics are identified by a metric name and tags with built-in storage, graphing and alerting. By default, Prometheus only exports metrics about itself, but you can expand Prometheus by installing exporters, optional programs that generate additional metrics. The following describes how to download, configure, and secure a Prometheus installation with one additional exporter._
+_Prometheus is an open-source monitoring platform that collects metrics from monitored targets. Prometheus can provide a dimensional data model where metrics are identified by a metric name and tags with built-in storage, graphing and alerting. By default, Prometheus only exports metrics about itself, but you can expand Prometheus by installing exporters, optional programs that generate additional metrics. Node Exporter provides detailed information about the system, including CPU, disk, and memory usage. The following describes how to download, configure, and secure a Prometheus installation with one additional exporter._
 
 **VM Specifications**
 
@@ -48,7 +48,7 @@ Copy the consoles and console_libraries directories to /etc/prometheus.
 Set the user and group ownership on the directories to the prometheus user with the -R flag so that ownership is set on the files inside the directory as well.
 
 -	sudo chown -R prometheus:prometheus /etc/prometheus/consoles
--	sudo chown -R prometheus:prometheus /etc/prometheus/console_libraries.   
+-	sudo chown -R prometheus:prometheus /etc/prometheus/console_libraries   
 
 Remove the leftover files from your home directory. 
 
@@ -118,3 +118,94 @@ Check the service’s status.
 If the service’s status isn’t active, follow the on-screen instructions. When you’re ready to move on, press Q to quit the status command. Finally, enable the service to start on boot.
 
 -	sudo systemctl enable prometheus
+
+5.	Download Node Exporter. Download the current stable version of Node Exporter into your home directory. You can find the latest binaries on [Prometheus’ download page](https://prometheus.io/download/).
+
+-	cd ~
+-	curl -LO https://github.com/prometheus/node_exporter/releases/download/v0.15.1/node_exporter-0.15.1.linux-amd64.tar.gz
+
+Use the sha256sum command to generate a checksum of the downloaded file.
+
+-	sha256sum node_exporter-0.15.1.linux-amd64.tar.gz
+
+Unpack the downloaded archive.
+
+-	tar xvf node_exporter-0.15.1.linux-amd64.tar.gz
+
+This creates a directory called node_exporter-0.15.1.linux-amd64 containing a binary file named node_exporter, a license, and a notice. Copy the binary to the /usr/local/bin directory and set the user and group ownership to the node_exporter user. 
+
+-	sudo cp node_exporter-0.15.1.linux-amd64/node_exporter /usr/local/bin
+-	sudo chown node_exporter:node_exporter /usr/local/bin/node_exporter
+
+Remove the leftover files from your home directory.
+
+-	rm -rf node_exporter-0.15.1.linux-amd64.tar.gz node_exporter-0.15.1.linux-amd64
+
+6.      Run Node Exporter. Create the Systemd service file for Node Exporter.
+
+-	sudo vim /etc/systemd/system/node_exporter.service
+
+        [Unit]
+        Description=Node Exporter
+        Wants=network-online.target
+        After=network-online.target
+
+        [Service]
+        User=node_exporter
+        Group=node_exporter
+        Type=simple
+        ExecStart=/usr/local/bin/node_exporter
+
+        [Install]
+        WantedBy=multi-user.target
+
+Reload systemd to use the newly created service.
+
+-	sudo systemctl daemon-reload
+
+Run Node Exporter using the following command. 
+
+-	sudo systemctl start node_exporter
+
+Verify that Node Exporter’s running correctly with the status command.
+
+-	sudo systemctl status node_exporter
+
+If the service’s status isn’t active, follow the on-screen messages. Enable Node Exporter to start on boot.
+
+-	sudo systemctl enable node_exporter
+
+7.      Configure Prometheus to Scrape Node Exporter
+
+Open the configuration file.
+
+-	sudo nano /etc/prometheus/prometheus.yml
+
+At the end of the scrape_configs block, add a new entry called node_exporter. Your whole configuration file should look like this:
+
+        global:
+          scrape_interval: 15s
+
+        scrape_configs:
+          - job_name: 'prometheus'
+            scrape_interval: 5s
+            static_configs:
+              - targets: ['localhost:9090']
+          - job_name: 'node_exporter'
+            scrape_interval: 5s
+            static_configs:
+              - targets: ['localhost:9100']       
+  
+Save the file and exit your text editor. Restart Prometheus to put the changes into effect.
+
+-	sudo systemctl restart prometheus
+
+Verify that everything is running correctly with the status command.
+
+-	sudo systemctl status prometheus   
+
+If the service’s status isn’t set to active, follow the on screen instructions.
+
+9.      Secure Prometheus
+
+-	rm -rf prometheus-2.0.0.linux-amd64.tar.gz prometheus-2.0.0.linux-amd64
