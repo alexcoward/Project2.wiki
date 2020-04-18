@@ -60,14 +60,14 @@ Create a configuration file named prometheus.yml. Be careful of YAML formatting.
 
 -	sudo vim /etc/prometheus/prometheus.yml
 
-global:
-  scrape_interval: 15s
+        global:
+          scrape_interval: 15s
 
-scrape_configs:
-  - job_name: 'prometheus'
-    scrape_interval: 5s
-    static_configs:
-      - targets: ['localhost:9090']
+        scrape_configs:
+          - job_name: 'prometheus'
+            scrape_interval: 5s
+            static_configs:
+              - targets: ['localhost:9090']
 
 Set the user and group ownership on the configuration file to the prometheus user. 
 
