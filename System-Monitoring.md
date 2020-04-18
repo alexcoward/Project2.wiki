@@ -54,3 +54,21 @@ Remove the leftover files from your home directory.
 
 -	rm -rf prometheus-2.0.0.linux-amd64.tar.gz prometheus-2.0.0.linux-amd64
 
+3.	Configure Prometheus
+
+Create a configuration file named prometheus.yml. Be careful of YAML formatting. 
+
+-	sudo vim /etc/prometheus/prometheus.yml
+
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['localhost:9090']
+
+Set the user and group ownership on the configuration file to the prometheus user. 
+
+-	sudo chown prometheus:prometheus /etc/prometheus/prometheus.yml
