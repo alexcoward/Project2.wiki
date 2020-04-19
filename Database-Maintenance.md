@@ -29,12 +29,3 @@ There is a built-in log rotation facility, which you can use by setting the conf
 Restart the PostgreSQL service so that these settings will take effect. 
 
 -       sudo service postgresql restart       
-
-
-
-
-in the /home directory to specify the database password. This password file is automatically referenced by the [pg_dump](https://www.postgresql.org/docs/9.3/app-pgdump.html) utility. Insert the following text into the .pgpass file. Replace dbname with the name of the database you want to back up, dbusername with a user who has access to the database (postgres), and password with the database user's password: 
-
--       #hostname:port:database:username:password
--       localhost:5432:dbname:dbusername:password
- 
